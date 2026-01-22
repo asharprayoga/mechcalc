@@ -74,6 +74,42 @@ const ConveyorIcon = () => (
     </div>
 );
 
+const HECalcIcon = () => (
+    <div className="w-16 h-16 flex items-center justify-center">
+        <Image
+            src="/icons/hecalc.png"
+            alt="HECalc"
+            width={64}
+            height={64}
+            className="object-contain w-full h-full"
+        />
+    </div>
+);
+
+const FireCalcIcon = () => (
+    <div className="w-16 h-16 flex items-center justify-center">
+        <Image
+            src="/icons/firecalc.png"
+            alt="FireCalc"
+            width={64}
+            height={64}
+            className="object-contain w-full h-full"
+        />
+    </div>
+);
+
+const PlumbingCalcIcon = () => (
+    <div className="w-16 h-16 flex items-center justify-center">
+        <Image
+            src="/icons/plumbingcalc.png"
+            alt="PlumbingCalc"
+            width={64}
+            height={64}
+            className="object-contain w-full h-full"
+        />
+    </div>
+);
+
 const tools = [
     {
         id: "tankcalc",
@@ -141,25 +177,58 @@ const tools = [
         color: "pink",
         external: true,
     },
+    {
+        id: "hecalc",
+        title: "HECalc",
+        description: "Perhitungan termal & hidrolik Heat Exchanger (Shell & Tube, Double Pipe).",
+        icon: <HECalcIcon />,
+        href: "https://hecalc.vercel.app/",
+        status: "active" as const,
+        badges: ["TEMA", "API 660"],
+        color: "slate",
+        external: true,
+    },
+    {
+        id: "firecalc",
+        title: "FireCalc",
+        description: "Perhitungan Fire Pump system sesuai standar NFPA 20.",
+        icon: <FireCalcIcon />,
+        href: "https://firecalc.vercel.app/",
+        status: "active" as const,
+        badges: ["NFPA 20"],
+        color: "red",
+        external: true,
+    },
+    {
+        id: "plumbingcalc",
+        title: "PlumbingCalc",
+        description: "Perhitungan sistem plumbing, pipa air bersih & kotor.",
+        icon: <PlumbingCalcIcon />,
+        href: "https://plumbingcalc.vercel.app/",
+        status: "active" as const,
+        badges: ["UPC", "IPC"],
+        color: "sky",
+        external: true,
+    },
 ];
 
 export default function ToolsSection() {
     return (
-        <section id="tools" className="relative py-24 lg:py-32">
+        <section id="tools" className="relative py-16 sm:py-20 lg:py-32">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Section Header */}
-                <div className="text-center mb-16">
-                    <h2 className="section-title text-white mb-4">
+                <div className="text-center mb-10 sm:mb-16">
+                    <h2 className="section-title text-white mb-3 sm:mb-4">
                         Pilih <span className="text-gradient">Kalkulator</span>
                     </h2>
-                    <p className="section-subtitle mx-auto">
+                    <p className="section-subtitle mx-auto px-2 sm:px-0">
                         Pilih modul untuk memulai perhitungan. Setiap kalkulator dirancang dengan
                         input konsisten, pemeriksaan sesuai standar, dan hasil yang dapat ditelusuri.
                     </p>
                 </div>
 
                 {/* Tools Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                     {tools.map((tool) => (
                         <ToolCard key={tool.id} {...tool} />
                     ))}

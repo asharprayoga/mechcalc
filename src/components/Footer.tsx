@@ -8,11 +8,15 @@ const footerLinks = {
         { label: "VesselCalc", href: "/vesselcalc" },
         { label: "HVACCalc", href: "/hvaccalc" },
         { label: "ConveyorCalc", href: "/conveyorcalc" },
+        { label: "HECalc", href: "https://hecalc.vercel.app/" },
+        { label: "FireCalc", href: "https://firecalc.vercel.app/" },
+        { label: "PlumbingCalc", href: "https://plumbingcalc.vercel.app/" },
     ],
     resources: [
         { label: "Dokumentasi", href: "/docs" },
         { label: "Referensi API", href: "/docs/api" },
         { label: "Panduan Standar", href: "/docs/standards" },
+        { label: "Request Fitur", href: "/request-feature" },
     ],
     company: [
         { label: "Tentang Kami", href: "/about" },
@@ -24,8 +28,8 @@ const footerLinks = {
 export default function Footer() {
     return (
         <footer className="relative border-t border-white/5">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+                <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-12">
                     {/* Brand */}
                     <div className="lg:col-span-2">
                         <Link href="/" className="flex items-center gap-3 mb-4">

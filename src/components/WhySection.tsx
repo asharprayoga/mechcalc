@@ -30,28 +30,28 @@ const features = [
 
 export default function WhySection() {
     return (
-        <section id="why" className="relative py-24 lg:py-32">
+        <section id="why" className="relative py-16 sm:py-20 lg:py-32">
             {/* Background accent */}
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary-500/5 to-transparent pointer-events-none" />
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
                 {/* Section Header */}
-                <div className="text-center mb-16">
-                    <h2 className="section-title text-white mb-4">
+                <div className="text-center mb-10 sm:mb-16">
+                    <h2 className="section-title text-white mb-3 sm:mb-4">
                         Mengapa <span className="text-gradient">MechCalc</span>?
                     </h2>
-                    <p className="section-subtitle mx-auto">
+                    <p className="section-subtitle mx-auto px-2 sm:px-0">
                         Dibuat oleh engineer, untuk engineer. Setiap detail dirancang untuk
                         alur kerja profesional.
                     </p>
                 </div>
 
                 {/* Features Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
                     {features.map((feature, index) => (
                         <div
                             key={index}
-                            className="group relative p-8 rounded-2xl bg-dark-700/30 border border-white/5 hover:border-primary-500/30 transition-all duration-300"
+                            className="group relative p-6 sm:p-8 rounded-2xl bg-dark-700/30 border border-white/5 hover:border-primary-500/30 transition-all duration-300"
                         >
                             {/* Icon */}
                             <div className="w-14 h-14 rounded-xl bg-primary-500/10 border border-primary-500/20 flex items-center justify-center text-primary-400 mb-6 group-hover:bg-primary-500/20 transition-colors">
