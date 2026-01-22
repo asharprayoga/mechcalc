@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ClerkProvider } from "@clerk/nextjs";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,11 +20,13 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="id">
-            <body className="antialiased">
-                <div className="animated-bg" />
-                {children}
-            </body>
-        </html>
+        <ClerkProvider>
+            <html lang="id">
+                <body className="antialiased">
+                    <div className="animated-bg" />
+                    {children}
+                </body>
+            </html>
+        </ClerkProvider>
     );
 }

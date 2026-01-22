@@ -3,6 +3,13 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 
+import {
+    SignInButton,
+    SignedIn,
+    SignedOut,
+    UserButton
+} from '@clerk/nextjs'
+
 export default function Header() {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -24,8 +31,8 @@ export default function Header() {
     return (
         <header
             className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
-                    ? "glass-strong border-b border-white/5"
-                    : "bg-transparent"
+                ? "glass-strong border-b border-white/5"
+                : "bg-transparent"
                 }`}
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -65,6 +72,16 @@ export default function Header() {
 
                     {/* Desktop CTA */}
                     <div className="hidden md:flex items-center gap-4">
+                        <SignedOut>
+                            <SignInButton mode="modal">
+                                <button className="text-sm font-medium text-white/70 hover:text-primary-400 transition-colors">
+                                    Sign In
+                                </button>
+                            </SignInButton>
+                        </SignedOut>
+                        <SignedIn>
+                            <UserButton afterSignOutUrl="/" />
+                        </SignedIn>
                         <Link
                             href="/contact"
                             className="btn-secondary text-sm py-2.5 px-5"
@@ -118,7 +135,20 @@ export default function Header() {
                                     {link.label}
                                 </Link>
                             ))}
-                            <div className="px-4 pt-4 border-t border-white/5 mt-2">
+                            <div className="px-4 pt-4 border-t border-white/5 mt-2 flex flex-col gap-3">
+                                <SignedOut>
+                                    <SignInButton mode="modal">
+                                        <button className="w-full text-left text-sm font-medium text-white/70 hover:text-primary-400 py-2 transition-colors">
+                                            Sign In
+                                        </button>
+                                    </SignInButton>
+                                </SignedOut>
+                                <SignedIn>
+                                    <div className="flex items-center gap-3 py-2">
+                                        <UserButton afterSignOutUrl="/" />
+                                        <span className="text-sm font-medium text-white/70">Account</span>
+                                    </div>
+                                </SignedIn>
                                 <Link
                                     href="/contact"
                                     className="btn-secondary text-sm py-2.5 px-5 block text-center"
